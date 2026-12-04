@@ -16,7 +16,7 @@ class UserController extends Controller
         ]);
     }
 
-    // Пользователей создаёт только администратор
+    // Назначать роль при создании пользователя может только администратор
     public function store(Request $request)
     {
         $data = $request->validate([

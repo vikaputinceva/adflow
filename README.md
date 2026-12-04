@@ -5,7 +5,7 @@
 
 ## Что умеет
 
-- вход по email и паролю, восстановление пароля по email
+- регистрация с ролью исполнителя, вход по email и паролю и восстановление пароля по email
 - три роли: администратор, менеджер, исполнитель (дизайнер / копирайтер)
 - входящие заявки и превращение заявки в рекламную кампанию
 - реестр кампаний, статусы, материалы кампании
@@ -31,15 +31,18 @@
 composer install
 copy .env.example .env
 php artisan key:generate
-php artisan migrate --seed
+php -r "file_exists('database/database.sqlite') || touch('database/database.sqlite');"
+php artisan migrate
 php artisan storage:link
 php artisan serve
 ```
 
-Если база SQLite, перед миграцией создайте пустой файл `database/database.sqlite`.
+Откройте `http://127.0.0.1:8000/register`, чтобы создать учётную запись исполнителя.
 Для XAMPP можно указать в `.env` MySQL (`DB_CONNECTION=mysql`, имя базы, `root` без пароля).
 
-## Тестовые пользователи (после `--seed`)
+## Тестовые пользователи
+
+В отдельной локальной базе выполните `php artisan db:seed`, чтобы загрузить демонстрационные данные и тестовые учётные записи.
 
 | Роль | Email | Пароль |
 |---|---|---|

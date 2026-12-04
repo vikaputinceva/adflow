@@ -32,7 +32,6 @@
 
             <div>
                 <h2 class="login-title">Вход в систему</h2>
-                <p class="page-desc">Учётные записи создаёт администратор — войдите под своей учётной записью.</p>
             </div>
 
             @if(session('success'))
@@ -52,7 +51,8 @@
                     <input type="password" name="password" required class="field-input">
                 </label>
                 <button type="submit" class="btn-dark btn-full">Войти</button>
-                <a href="/forgot-password" class="page-desc" style="text-align: center;">Забыли пароль?</a>
+                <a href="{{ route('password.request') }}" class="page-desc" style="text-align: center;">Забыли пароль?</a>
+                <a href="{{ route('register') }}" class="page-desc" style="text-align: center;">Зарегистрироваться</a>
             </form>
 
             <div class="roles-box">
